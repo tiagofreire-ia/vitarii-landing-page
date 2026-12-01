@@ -1,71 +1,15 @@
 /**
  * Vitarii Toldos e Coberturas — Script Principal
  * Inclui:
- * 1. Rastreamento de Conversão do Google Ads (AW-18548058129) e cliques de WhatsApp
- * 2. Balão interativo do WhatsApp com 8 variações de chamada rotativas a cada visita/atualização
- * 3. Componente Alpine.js do Portfólio / Carrossel
- * 4. Menu Mobile, Navbar Scroll, FAQ Accordion e Modal de Imagens
+ * 1. Balão interativo do WhatsApp com 8 variações de chamada rotativas a cada visita/atualização
+ * 2. Componente Alpine.js do Portfólio / Carrossel
+ * 3. Menu Mobile, Navbar Scroll, FAQ Accordion e Modal de Imagens
+ * Obs.: O rastreamento de conversão do Google Ads (gtag_report_conversion / AW-18548058129/JQUuCLCPxa8dEJHQs4xF)
+ *       está definido diretamente no <head> do index.html e vinculado aos botões do WhatsApp.
  */
 
 // ============================================================================
-// 1. GOOGLE ADS — RASTREAMENTO DE CONVERSÕES ("Solicitar cotação" & WhatsApp)
-// ============================================================================
-window.trackWhatsAppConversion = function (url, originLabel) {
-    const label = originLabel || 'whatsapp_geral';
-
-    if (typeof window.gtag === 'function') {
-        // 1. Dispara evento de conversão direto para a conta principal do cliente (AW-18548058129)
-        window.gtag('event', 'conversion', {
-            send_to: 'AW-18548058129',
-            value: 1.0,
-            currency: 'BRL',
-            transport_type: 'beacon'
-        });
-
-        // Mantém compatibilidade com a tag anterior de produção caso ainda monitore
-        window.gtag('event', 'conversion', {
-            send_to: 'AW-18500635300/XNojCLup_5QdEKSV5fVE',
-            value: 1.0,
-            currency: 'BRL',
-            transport_type: 'beacon'
-        });
-
-        // 2. Eventos semânticos de Solicitação de Cotação e Clique no WhatsApp
-        window.gtag('event', 'generate_lead', {
-            event_category: 'engagement',
-            event_label: label,
-            value: 1.0,
-            currency: 'BRL',
-            transport_type: 'beacon'
-        });
-
-        window.gtag('event', 'request_quote', {
-            event_category: 'conversion',
-            event_label: label,
-            destination_url: url || '',
-            transport_type: 'beacon'
-        });
-
-        window.gtag('event', 'whatsapp_click', {
-            event_category: 'contact',
-            event_label: label,
-            destination_url: url || '',
-            transport_type: 'beacon'
-        });
-    }
-
-    // Permite que o link <a target="_blank"> abra normalmente sem bloqueio de popup
-    return true;
-};
-
-// Compatibilidade com chamadas legadas gtag_report_conversion(url)
-window.gtag_report_conversion = function (url) {
-    window.trackWhatsAppConversion(url, 'whatsapp_cta');
-    return true;
-};
-
-// ============================================================================
-// 2. COMPONENTE DO CARROSSEL DE SERVIÇOS (Alpine.js)
+// 1. COMPONENTE DO CARROSSEL DE SERVIÇOS (Alpine.js)
 // ============================================================================
 window.portfolioCarousel = function () {
     return {
@@ -295,16 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 5.4 Vincular Rastreamento de Conversão a todos os botões de WhatsApp ---
-    const whatsappLinks = document.querySelectorAll('a[href*="wa.me"]');
-    whatsappLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-            const origin = link.getAttribute('data-conversion-origin') || 'whatsapp_link';
-            window.trackWhatsAppConversion(link.href, origin);
-        });
-    });
-
-    // --- 5.5 Balão Flutuante do WhatsApp com 8 Variações de Chamada ---
+    // --- 5.4 Balão Flutuante do WhatsApp com 8 Variações de Chamada ---
     const whatsappMessages = [
         '💬 Olá! Precisa de um orçamento rápido? Fale conosco agora!',
         '☀️ Quer proteger sua área do sol e da chuva? Peça seu orçamento grátis!',

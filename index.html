@@ -28,7 +28,32 @@
       gtag('js', new Date());
 
       gtag('config', 'AW-18548058129');
-      gtag('config', 'AW-18500635300');
+    </script>
+
+    <!-- Event snippet for Solicitar cotação conversion page -->
+    <script>
+      function gtag_report_conversion(url) {
+        var navigated = false;
+        var callback = function () {
+          if (navigated) return;
+          navigated = true;
+          if (typeof(url) != 'undefined' && url) {
+            window.location = url;
+          }
+        };
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-18548058129/JQUuCLCPxa8dEJHQs4xF',
+            'value': 1.0,
+            'currency': 'BRL',
+            'transport_type': 'beacon',
+            'event_callback': callback
+          });
+        }
+        // Fallback de segurança caso um bloqueador de anúncios impeça o event_callback
+        setTimeout(callback, 600);
+        return false;
+      }
     </script>
 
     <!-- SEO e Localização -->
@@ -192,6 +217,7 @@
                         Ver Projetos
                     </a>
                     <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento!"
+                       onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento!');"
                        target="_blank"
                        rel="noopener noreferrer"
                        data-conversion-origin="hero_orcamento"
@@ -369,6 +395,7 @@
                     <!-- Botão Solicitar Visita Técnica -->
                     <div class="mt-10">
                         <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20solicitar%20uma%20visita%20t%C3%A9cnica!"
+                           onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20solicitar%20uma%20visita%20t%C3%A9cnica!');"
                            target="_blank"
                            rel="noopener noreferrer"
                            data-conversion-origin="manutencao_visita_tecnica"
@@ -766,6 +793,7 @@
             </p>
 
             <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento!"
+               onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento!');"
                target="_blank"
                rel="noopener noreferrer"
                data-conversion-origin="cta_final_whatsapp"
@@ -792,6 +820,7 @@
                     </p>
                     <div class="flex space-x-4">
                         <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20vim%20pelo%20site%20da%20Vitarii!"
+                           onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20vim%20pelo%20site%20da%20Vitarii!');"
                            target="_blank"
                            rel="noopener noreferrer"
                            data-conversion-origin="footer_social_whatsapp"
@@ -849,6 +878,7 @@
                         <!-- WhatsApp Button -->
                         <div class="pt-4">
                             <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20com%20a%20Vitarii!"
+                               onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20com%20a%20Vitarii!');"
                                target="_blank"
                                rel="noopener noreferrer"
                                data-conversion-origin="footer_orcamento_whatsapp"
@@ -880,6 +910,7 @@
                 &times;
             </button>
             <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AAs!"
+               onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AAs!');"
                target="_blank"
                rel="noopener noreferrer"
                data-conversion-origin="floating_whatsapp_balloon"
@@ -896,6 +927,7 @@
 
         <!-- Botão Flutuante do WhatsApp -->
         <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AAs!"
+           onclick="return gtag_report_conversion('https://wa.me/5561992384313?text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AAs!');"
            target="_blank"
            rel="noopener noreferrer"
            data-conversion-origin="floating_whatsapp_button"
@@ -906,7 +938,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/main.js?v=2"></script>
+    <script src="js/main.js?v=3"></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>
