@@ -277,14 +277,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         tooltipText.textContent = whatsappMessages[currentIndex];
 
-        // Exibe o balão suavemente após 1.2s do carregamento
+        // Exibe o balão suavemente: no desktop após 1.2s; no mobile após rolar o Hero (evita cobrir o CTA)
         let isClosedByUser = false;
-        setTimeout(() => {
-            if (!isClosedByUser) {
-                tooltip.classList.remove('hidden-tooltip');
-                tooltip.classList.add('visible');
-            }
-        }, 1200);
+        let hasShownTooltip = false;
+
+        const showTooltip = () => {
+            if (isClosedByUser || hasShownTooltip) return;
+            hasShownTooltip = true;
+            tooltip.classList.remove('hidden-tooltip');
+            tooltip.classList.add('visible');
+        };
+
+        if (window.innerWidth < 768) {
+            const onMobileScroll = () => {
+                if (window.scrollY > 220) {
+                    showTooltip();
+                    window.removeEventListener('scroll', onMobileScroll);
+                }
+            };
+            window.addEventListener('scroll', onMobileScroll, { passive: true });
+        } else {
+            setTimeout(showTooltip, 1200);
+        }
 
         // Alterna automaticamente a mensagem a cada 12 segundos enquanto o usuário navega
         const rotationInterval = setInterval(() => {
@@ -292,6 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearInterval(rotationInterval);
                 return;
             }
+            if (!hasShownTooltip) return;
             tooltip.classList.remove('visible');
             tooltip.classList.add('hidden-tooltip');
 
