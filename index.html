@@ -199,7 +199,7 @@
     </nav>
 
     <!-- 1. Hero Section -->
-    <section id="inicio" class="hero-bg min-h-[85vh] flex items-center pt-20 relative overflow-hidden">
+    <section id="inicio" class="hero-bg min-h-[85vh] flex items-center pt-28 md:pt-32 pb-24 md:pb-32 relative overflow-hidden">
         <!-- Decorative yellow accent -->
         <div class="absolute top-0 right-0 w-64 h-64 bg-vitaare-yellow rounded-bl-full opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
         <div class="absolute bottom-10 left-10 w-24 h-24 border-4 border-vitaare-yellow rounded-full opacity-30 animate-pulse"></div>
@@ -214,7 +214,7 @@
                     Soluções sob medida em lonas e policarbonato para proteger e valorizar seu ambiente em toda Brasília e entorno.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="#servicos" class="bg-vitaare-yellow text-vitaare-darkBlue px-8 py-4 rounded-full font-bold text-lg hover:bg-white shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                    <a href="#servicos" class="inline-flex items-center justify-center bg-vitaare-yellow text-vitaare-darkBlue px-8 py-4 rounded-full font-bold text-lg hover:bg-white shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
                         Ver Projetos
                     </a>
                     <a href="https://wa.me/5561992384313?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20or%C3%A7amento!"
@@ -222,14 +222,14 @@
                        target="_blank"
                        rel="noopener noreferrer"
                        data-conversion-origin="hero_orcamento"
-                       class="bg-transparent border-2 border-vitaare-white text-vitaare-white px-8 py-4 rounded-full font-bold text-lg hover:bg-vitaare-white hover:text-vitaare-blue transition-all">
-                        <i class="fab fa-whatsapp mr-2"></i> Orçamento Grátis
+                       class="inline-flex items-center justify-center bg-[#25D366] hover:bg-[#1ebe5d] text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <i class="fab fa-whatsapp text-xl mr-2"></i> Orçamento Grátis
                     </a>
                 </div>
             </div>
         </div>
         <!-- Shape divider -->
-        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg class="relative block w-full h-12 md:h-20" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,122.45,130.13,189.14,128,233.15,126.6,278.36,110.87,321.39,56.44Z" class="fill-vitaare-light"></path>
             </svg>
@@ -774,11 +774,11 @@
     </section>
 
     <!-- 9. CTA (Chamada para Ação Final) -->
-    <section class="hero-bg py-24 relative overflow-hidden flex items-center justify-center">
-        <!-- Shape divider -->
-        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none transform rotate-180">
+    <section class="hero-bg pt-28 md:pt-32 pb-24 relative overflow-hidden flex items-center justify-center">
+        <!-- Shape divider (onda suave contínua) -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg class="relative block w-full h-12 md:h-20" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,122.45,130.13,189.14,128,233.15,126.6,278.36,110.87,321.39,56.44Z" class="fill-white"></path>
+                <path d="M0,0 L1200,0 L1200,55 C900,120 420,10 0,65 Z" class="fill-white"></path>
             </svg>
         </div>
 
@@ -798,10 +798,17 @@
                target="_blank"
                rel="noopener noreferrer"
                data-conversion-origin="cta_final_whatsapp"
-               class="inline-flex items-center justify-center px-10 py-5 border border-transparent text-xl font-bold rounded-full text-vitaare-darkBlue bg-vitaare-yellow hover:bg-white transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1 animate-bounce"
-               style="animation-duration: 3s;">
+               class="inline-flex items-center justify-center px-10 py-5 border border-transparent text-xl font-bold rounded-full text-white bg-[#25D366] hover:bg-[#1ebe5d] transition-all shadow-xl shadow-[#25D366]/30 hover:shadow-2xl hover:shadow-[#25D366]/40 transform hover:-translate-y-1">
                 <i class="fab fa-whatsapp text-3xl mr-3"></i> Falar no WhatsApp
             </a>
+
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-200/90">
+                <span class="inline-flex items-center gap-2"><i class="fas fa-check text-vitaare-yellow"></i> Visita técnica gratuita no DF</span>
+                <span class="hidden sm:inline text-white/40">&bull;</span>
+                <span class="inline-flex items-center gap-2"><i class="fas fa-check text-vitaare-yellow"></i> Resposta rápida no WhatsApp</span>
+                <span class="hidden sm:inline text-white/40">&bull;</span>
+                <span class="inline-flex items-center gap-2"><i class="fas fa-check text-vitaare-yellow"></i> Projetos sob medida</span>
+            </div>
         </div>
     </section>
 
@@ -883,7 +890,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                data-conversion-origin="footer_orcamento_whatsapp"
-                               class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-lg text-vitaare-darkBlue bg-vitaare-yellow hover:bg-white hover:shadow-lg transition-all w-full sm:w-auto">
+                               class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-lg text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md hover:shadow-lg transition-all w-full sm:w-auto">
                                 <i class="fab fa-whatsapp text-2xl mr-2"></i> Orçamento pelo WhatsApp
                             </a>
                         </div>
